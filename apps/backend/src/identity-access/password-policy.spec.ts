@@ -44,4 +44,17 @@ describe('password policy', () => {
     expect(await verify(phc, 'SufficientlyStrong1!')).toBe(true);
     expect(await verify(phc, 'SufficientlyStrong1?')).toBe(false);
   });
+
+  // argon2@0.45.1 wrote m,p,t, which other PHC parsers reject (node-argon2 #562).
+  it('writes the PHC parameters in the standard m,t,p order', async () => {
+    const phc = await hashPassword('SufficientlyStrong1!');
+    expect(phc).toMatch(/^\$argon2id\$v=19\$m=\d+,t=\d+,p=\d+\$/);
+  });
+
+  it('still verifies hashes stored by argon2@0.45.1 in m,p,t order', async () => {
+    const legacy =
+      '$argon2id$v=19$m=65536,p=4,t=3$4t0UMPTkf1nhUN/EePFBQA$8TOYwsZf5xTG1kXFz7IJvrhyyFQ+aJvX4WgHYlRwSYI';
+    expect(await verify(legacy, 'Correct-Horse-9')).toBe(true);
+    expect(await verify(legacy, 'Correct-Horse-8')).toBe(false);
+  });
 });

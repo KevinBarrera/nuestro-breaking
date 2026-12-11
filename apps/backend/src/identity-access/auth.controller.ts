@@ -31,7 +31,7 @@ const csrfFor = (token: string) => digest(`nb-admin-csrf-v1:${token}`);
 const isGlobalAdmin = (roles: { role: string; scopeType: string }[]) =>
   roles.some((row) => row.role === 'admin' && row.scopeType === 'global');
 const dummyPasswordHash =
-  '$argon2id$v=19$m=65536,p=4,t=3$LmZxB8GFh2DD5ukJv8CQug$GopHzamrH80u906LdN2evcHzThwIsFo0zF5DZYg4PHc';
+  '$argon2id$v=19$m=65536,t=3,p=4$LmZxB8GFh2DD5ukJv8CQug$GopHzamrH80u906LdN2evcHzThwIsFo0zF5DZYg4PHc';
 
 @Controller('auth')
 export class AuthController {

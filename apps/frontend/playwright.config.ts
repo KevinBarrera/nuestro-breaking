@@ -52,8 +52,8 @@ export default defineConfig({
   ],
   webServer: {
     command: preview
-      ? `corepack pnpm exec vite build && corepack pnpm exec vite preview --host 127.0.0.1 --port ${port} --strictPort`
-      : `corepack pnpm exec vite --host 127.0.0.1 --port ${port} --strictPort`,
+      ? `pnpm exec vite build && pnpm exec vite preview --host 127.0.0.1 --port ${port} --strictPort`
+      : `pnpm exec vite --host 127.0.0.1 --port ${port} --strictPort`,
     url: baseURL,
     // Preview mode builds before serving, so allow more time than the 60s default.
     timeout: preview ? 120_000 : 60_000,

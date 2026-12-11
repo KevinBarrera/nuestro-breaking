@@ -15,8 +15,8 @@ A successful run ends with `Setup verification passed.` The runner writes progre
 
 ## Prerequisites
 
-- NVM with Node.js `24.18.1` available.
-- pnpm 11 or later available on `PATH`.
+- NVM with Node.js `26.14.0` available.
+- pnpm 11 or later available on `PATH`. Node 25 and later no longer bundle Corepack, so after `nvm install` run `npm install --global corepack && corepack enable pnpm` once for that Node version.
 - Docker Desktop or another Docker installation with Docker Compose available.
 - A repository-root `.env` configured from `.env.example`. Environment values are never displayed by the runner.
 - Chromium installed for Playwright. Install it once with `pnpm --filter @nuestro-breaking/frontend exec playwright install chromium` when the frontend E2E check reports that it is missing.

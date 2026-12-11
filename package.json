@@ -3,14 +3,14 @@
   "version": "0.0.0",
   "private": true,
   "engines": {
-    "node": "24.18.1"
+    "node": "26.14.0"
   },
   "scripts": {
     "dev:backend": "pnpm --filter @nuestro-breaking/backend start:dev",
     "dev:frontend": "pnpm --filter @nuestro-breaking/frontend dev",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "verify:pr": "corepack pnpm format:check && corepack pnpm --filter @nuestro-breaking/frontend lint && corepack pnpm --filter @nuestro-breaking/frontend build && corepack pnpm --filter @nuestro-breaking/frontend test && corepack pnpm --filter @nuestro-breaking/frontend test:e2e",
+    "verify:pr": "pnpm format:check && pnpm --filter @nuestro-breaking/frontend lint && pnpm --filter @nuestro-breaking/frontend build && pnpm --filter @nuestro-breaking/frontend test && pnpm --filter @nuestro-breaking/frontend test:e2e",
     "verify:setup": "node scripts/verify-setup.mjs"
   },
   "devDependencies": {

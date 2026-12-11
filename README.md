@@ -143,7 +143,7 @@ Hosted environments have no development dependencies, so `drizzle-kit` is not av
 
 ## Backend Docker image
 
-Hosted environments run the backend from `apps/backend/Dockerfile` (Node 24.18.1 on Debian slim, production dependencies only, runs as the `node` user). Build it from the repository root:
+Hosted environments run the backend from `apps/backend/Dockerfile` (Node 26.14.0 on Debian slim, production dependencies only, runs as the `node` user). Build it from the repository root:
 
 ```bash
 docker build -f apps/backend/Dockerfile -t nuestro-breaking-backend .

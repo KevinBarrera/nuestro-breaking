@@ -153,7 +153,7 @@ variables; Vite copies them into the files at build time):
 | ------------------------ | -------------------------------------- | ---------------------------------- |
 | `VITE_API_BASE_URL`      | `https://staging-api.hazlonuestro.com` | `https://api.losmaspesados.com.mx` |
 | `VITE_PUBLIC_EVENT_SLUG` | The event's slug                       | The event's slug                   |
-| `NODE_VERSION`           | `24.18.1`                              | same                               |
+| `NODE_VERSION`           | `26.14.0`                              | same                               |
 | `PNPM_VERSION`           | `11.20.0`                              | same                               |
 
 - Cloudflare's build image defaults to Node 24.18.0 and pnpm 10, so set both

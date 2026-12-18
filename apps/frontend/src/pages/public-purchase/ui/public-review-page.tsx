@@ -291,7 +291,8 @@ export function PublicReviewPage() {
           </p>
         ) : null}
         <p className="text-sm text-muted">
-          Te llevaremos a Mercado Pago para pagar de forma segura y después volverás aquí.
+          Pagas en la página segura de Mercado Pago con tarjeta, OXXO o SPEI. No necesitas una
+          cuenta de Mercado Pago. Después volverás aquí.
         </p>
       </main>
       <StepBar backTo={backTo}>
@@ -302,9 +303,7 @@ export function PublicReviewPage() {
           onClick={() => void pay()}
           className={continueButtonClass}
         >
-          {pending
-            ? 'Te estamos llevando a Mercado Pago…'
-            : `Pagar ${formatMxn(totalCents)} con Mercado Pago`}
+          {pending ? 'Te estamos llevando a Mercado Pago…' : `Pagar ${formatMxn(totalCents)}`}
         </button>
       </StepBar>
     </PublicFrame>

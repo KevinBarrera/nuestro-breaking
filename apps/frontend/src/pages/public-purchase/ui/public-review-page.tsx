@@ -302,9 +302,7 @@ export function PublicReviewPage() {
           onClick={() => void pay()}
           className={continueButtonClass}
         >
-          {pending
-            ? 'Te estamos llevando a Mercado Pago…'
-            : `Pagar ${formatMxn(totalCents)} con Mercado Pago`}
+          {pending ? 'Te estamos llevando a Mercado Pago…' : `Pagar ${formatMxn(totalCents)}`}
         </button>
       </StepBar>
     </PublicFrame>

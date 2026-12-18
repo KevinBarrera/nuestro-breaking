@@ -25,7 +25,7 @@ const overlapNotice =
 
 const legal = [/Reglamento oficial/, /Aviso de privacidad/, /Política de cancelación/] as const;
 
-const payButton = (page: Page) => page.getByRole('button', { name: /^Pagar .* con Mercado Pago$/ });
+const payButton = (page: Page) => page.getByRole('button', { name: /^Pagar \$[\d,.]+$/ });
 
 async function acceptLegal(page: Page) {
   for (const name of legal) await page.getByRole('checkbox', { name }).check();
@@ -130,7 +130,7 @@ test.describe('public review and pay', () => {
     }
 
     // Pay stays disabled, with the reason, until the three documents are accepted.
-    await expect(payButton(page)).toHaveText('Pagar $2,923.03 con Mercado Pago');
+    await expect(payButton(page)).toHaveText('Pagar $2,923.03');
     for (const name of legal) {
       await expect(payButton(page)).toBeDisabled();
       await expect(payButton(page)).toHaveAccessibleDescription(

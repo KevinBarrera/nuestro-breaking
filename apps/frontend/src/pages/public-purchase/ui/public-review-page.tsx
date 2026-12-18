@@ -291,8 +291,7 @@ export function PublicReviewPage() {
           </p>
         ) : null}
         <p className="text-sm text-muted">
-          Pagas en la página segura de Mercado Pago con tarjeta, OXXO o SPEI. No necesitas una
-          cuenta de Mercado Pago. Después volverás aquí.
+          Te llevaremos a Mercado Pago para pagar de forma segura y después volverás aquí.
         </p>
       </main>
       <StepBar backTo={backTo}>

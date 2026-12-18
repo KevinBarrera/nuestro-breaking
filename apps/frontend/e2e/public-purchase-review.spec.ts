@@ -113,7 +113,7 @@ test.describe('public review and pay', () => {
     await expect(page.getByRole('group', { name: 'Documentos y políticas' })).toBeVisible();
     await expect(
       page.getByText(
-        'Pagas en la página segura de Mercado Pago con tarjeta, OXXO o SPEI. No necesitas una cuenta de Mercado Pago. Después volverás aquí.',
+        'Te llevaremos a Mercado Pago para pagar de forma segura y después volverás aquí.',
       ),
     ).toBeVisible();
 
